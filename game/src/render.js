@@ -1,6 +1,7 @@
 // Rendering helpers: cards, enemies, intents and status chips as HTML.
 import { cardDef } from './cards.js';
 import { intentText } from './enemies.js';
+import { characterArt } from './art.js';
 
 export function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
@@ -30,7 +31,7 @@ export function enemyHtml(enemy, index, targeted) {
       style="--hue:${enemy.hue}" data-action="target" data-index="${index}" id="enemy-${index}">
     <div class="intent ${calm ? 'calm' : ''}">${esc(intentText(enemy))}
       <small>${esc(enemy.intent ? enemy.intent.label : '')}</small></div>
-    <div class="enemy-art">${enemy.art}</div>
+    <div class="enemy-art">${characterArt(enemy.id)}<span class="ground-shadow"></span></div>
     <div class="enemy-name">${esc(enemy.name)}</div>
     <div class="hpbar enemy-hp"><i style="width:${hpPct}%"></i>
       <span>${enemy.hp} / ${enemy.maxHp}${enemy.block ? ` · 🛡${enemy.block}` : ''}</span></div>

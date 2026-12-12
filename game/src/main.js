@@ -7,6 +7,7 @@ import { generateMap, reachableNodes, NODE_KINDS } from './map.js';
 import { startCombat, playCard, endTurn, canPlay, livingEnemies } from './combat.js';
 import { cardHtml, enemyHtml, playerChips, floater, elementCenter, esc } from './render.js';
 import { sfx, setMuted, isMuted } from './audio.js';
+import { characterArt } from './art.js';
 
 const app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -149,10 +150,11 @@ function combatView() {
   })).join('');
   const logLines = c.log.slice(-4).map(esc).join('<br>');
   return `<main class="arena">
+    ${c.cardsPlayedThisTurn >= 2 ? `<div class="combo-banner">🔥 CHAIN ×${c.cardsPlayedThisTurn} — combo turn!</div>` : ''}
     <section class="enemies">${enemies}</section>
     <section class="playerrow">
       <div class="hero">
-        <div class="hero-art">🧙</div>
+        <div class="hero-art">${characterArt('hero')}<span class="ground-shadow"></span></div>
         <div class="hero-name">THE KEEPER’S APPRENTICE</div>
         <div class="statusrow">${playerChips(state)}</div>
       </div>
@@ -602,8 +604,18 @@ function stageShot(kind, seed) {
     state.floor = 3;
     state.position = { floor: 3, index: 1 };
     beginCombat('elite');
+    const moth = spawnEnemy('moth', 3, state.rng);
+    rollIntent(moth);
+    moth.poison = 2;
+    const imp = spawnEnemy('imp', 3, state.rng);
+    rollIntent(imp);
+    imp.hp = Math.round(imp.maxHp * 0.55);
+    state.combat.enemies.push(moth, imp);
+    state.combat.turn = 3;
+    state.combat.cardsPlayedThisTurn = 3;
     const first = state.combat.enemies[0];
     first.burn = 3; first.vuln = 2;
+    state.combat.log = ['Bellows Blast detonates 3 Burn!', 'Cascade chains into Thorn Wall.', 'The Bell Golem winds up Final Toll…'];
     state.combat.block = 7;
     state.combat.strength = 1;
     render();
