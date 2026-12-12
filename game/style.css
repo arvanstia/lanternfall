@@ -287,3 +287,42 @@ body {
 }
 .enemies { gap: 34px; }
 .enemy { min-width: 196px; }
+
+/* ---------- v4 pseudo-3D depth ---------- */
+.arena { perspective: 1100px; }
+.arena::before {
+  background:
+    radial-gradient(84px 84px at 88% 12%, #f7ead0 0 58%, rgba(247,234,208,.25) 60%, transparent 72%),
+    radial-gradient(700px 300px at 50% 62%, rgba(255,170,70,.20), transparent 65%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,190,90,.05) 46px 48px),
+    linear-gradient(180deg, #16344a 0%, #102636 46%, #08161f 78%);
+}
+.arena .floor3d {
+  position: absolute; left: -12%; right: -12%; bottom: -6%; height: 44%; z-index: 1;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,190,90,.14) 0 2px, transparent 2px 92px),
+    repeating-linear-gradient(0deg, rgba(255,190,90,.12) 0 2px, transparent 2px 54px),
+    linear-gradient(180deg, rgba(24,52,72,.25), rgba(6,14,20,.96));
+  transform: rotateX(62deg); transform-origin: bottom;
+  mask-image: linear-gradient(180deg, transparent, #000 34%);
+}
+.enemy-art, .hero-art {
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 22px 18px rgba(0,0,0,.7)) drop-shadow(0 0 26px hsl(var(--hue, 36) 85% 55% / .35));
+}
+.enemy .char-svg, .hero .char-svg {
+  filter: drop-shadow(-6px 0 0 rgba(255,214,150,.14)) drop-shadow(7px 10px 14px rgba(0,0,0,.55));
+}
+.enemy { transform: translateZ(30px); }
+.enemy:nth-child(2) { transform: translateZ(58px) scale(1.05); }
+.hero { transform: translateZ(70px); }
+.card {
+  transform: rotate(var(--rot, 0deg)) rotateX(7deg);
+  box-shadow: 0 18px 26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -10px 18px rgba(120,72,0,.28);
+}
+.card:hover { transform: rotate(0deg) rotateX(0deg) translateY(-26px) scale(1.1); }
+.hand { perspective: 900px; }
+.intent { box-shadow: 0 8px 18px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+.energy { box-shadow: 0 14px 28px rgba(0,0,0,.6), 0 0 38px rgba(255,160,50,.55), inset 0 -10px 18px rgba(140,70,0,.45); }
+.node { transform: translateZ(0); }
+.mapgrid { transform: rotateX(9deg); transform-style: preserve-3d; }

@@ -149,7 +149,7 @@ function combatView() {
     key: i + 1,
   })).join('');
   const logLines = c.log.slice(-4).map(esc).join('<br>');
-  return `<main class="arena">
+  return `<main class="arena"><div class="floor3d"></div>
     ${c.cardsPlayedThisTurn >= 2 ? `<div class="combo-banner">🔥 CHAIN ×${c.cardsPlayedThisTurn} — combo turn!</div>` : ''}
     <section class="enemies">${enemies}</section>
     <section class="playerrow">
