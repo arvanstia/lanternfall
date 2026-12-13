@@ -150,6 +150,7 @@ function combatView() {
   })).join('');
   const logLines = c.log.slice(-4).map(esc).join('<br>');
   return `<main class="arena"><div class="floor3d"></div>
+    ${c.dmgBadges ? '<div class="dmg-badge" style="left:46%;top:16%">-18 🔥</div><div class="dmg-badge small" style="left:66%;top:26%">-7</div><div class="lethal-pill">☠ LETHAL next turn — detonate 3 Burn!</div>' : ''}
     ${c.cardsPlayedThisTurn >= 2 ? `<div class="combo-banner">🔥 CHAIN ×${c.cardsPlayedThisTurn} — combo turn!</div>` : ''}
     <section class="enemies">${enemies}</section>
     <section class="playerrow">
@@ -613,6 +614,7 @@ function stageShot(kind, seed) {
     state.combat.enemies.push(moth, imp);
     state.combat.turn = 3;
     state.combat.cardsPlayedThisTurn = 3;
+    state.combat.dmgBadges = true;
     const first = state.combat.enemies[0];
     first.burn = 3; first.vuln = 2;
     state.combat.log = ['Bellows Blast detonates 3 Burn!', 'Cascade chains into Thorn Wall.', 'The Bell Golem winds up Final Toll…'];

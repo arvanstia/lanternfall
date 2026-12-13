@@ -326,3 +326,83 @@ body {
 .energy { box-shadow: 0 14px 28px rgba(0,0,0,.6), 0 0 38px rgba(255,160,50,.55), inset 0 -10px 18px rgba(140,70,0,.45); }
 .node { transform: translateZ(0); }
 .mapgrid { transform: rotateX(9deg); transform-style: preserve-3d; }
+
+/* ---------- v5 final polish: brighter, bigger, louder ---------- */
+.arena::before {
+  background:
+    radial-gradient(84px 84px at 88% 12%, #fff3d6 0 58%, rgba(255,243,214,.3) 60%, transparent 72%),
+    radial-gradient(820px 360px at 50% 58%, rgba(255,185,80,.34), transparent 66%),
+    radial-gradient(520px 300px at 12% 20%, rgba(87,200,240,.22), transparent 65%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,205,110,.08) 46px 48px),
+    linear-gradient(180deg, #1d4664 0%, #14334c 46%, #0a1e2e 78%);
+}
+.enemy-art { width: 188px; height: 188px; }
+.enemy.boss .enemy-art { width: 238px; height: 238px; }
+.hero-art { width: 146px; height: 146px; }
+.enemy-name { font-size: 29px; }
+.intent { font-size: 25px; }
+.dmg-badge {
+  position: absolute; z-index: 5; font-size: 44px; font-weight: bold; color: #ffd94d;
+  text-shadow: 0 3px 0 #7a2d00, 0 0 24px rgba(255,150,40,.9);
+  transform: rotate(-7deg); pointer-events: none;
+}
+.dmg-badge.small { font-size: 30px; color: #ff9a7a; transform: rotate(6deg); }
+.topbar { background: linear-gradient(180deg, rgba(16,40,58,.96), rgba(16,40,58,.7)); }
+
+/* ---------- v5b gradient-rich scene ---------- */
+body {
+  background:
+    radial-gradient(900px 480px at 82% -6%, rgba(255,214,150,.34), transparent 60%),
+    radial-gradient(760px 520px at 8% 112%, rgba(255,130,50,.26), transparent 62%),
+    linear-gradient(180deg, #1e4a68 0%, #163850 34%, #10283e 62%, #081826 100%);
+}
+.arena::before {
+  background:
+    radial-gradient(84px 84px at 88% 12%, #fff6de 0 58%, rgba(255,243,214,.32) 60%, transparent 72%),
+    radial-gradient(880px 380px at 50% 56%, rgba(255,190,90,.40), rgba(255,140,50,.12) 52%, transparent 70%),
+    radial-gradient(560px 320px at 10% 16%, rgba(110,220,255,.28), transparent 66%),
+    radial-gradient(480px 300px at 94% 72%, rgba(196,154,240,.20), transparent 66%),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(255,214,140,.09) 46px 48px),
+    linear-gradient(180deg, #245576 0%, #1a4060 30%, #123049 58%, #0a2036 82%, #061626 100%);
+}
+.arena .floor3d {
+  background:
+    radial-gradient(640px 220px at 50% 30%, rgba(255,190,90,.34), transparent 68%),
+    repeating-linear-gradient(90deg, rgba(255,205,120,.20) 0 2px, transparent 2px 92px),
+    repeating-linear-gradient(0deg, rgba(255,205,120,.16) 0 2px, transparent 2px 54px),
+    linear-gradient(180deg, rgba(46,96,130,.45), rgba(8,22,36,.97));
+}
+.enemy-art::before, .hero-art::before {
+  content: ""; position: absolute; inset: -16%; border-radius: 50%; z-index: -1;
+  background: radial-gradient(circle, hsl(var(--hue, 36) 95% 68% / .5), hsl(var(--hue, 36) 90% 55% / .16) 55%, transparent 72%);
+}
+.card .art {
+  background:
+    radial-gradient(circle at 50% 92%, hsl(var(--hue) 100% 78% / .98), transparent 60%),
+    radial-gradient(circle at 18% 12%, rgba(255,255,255,.55), transparent 46%),
+    repeating-linear-gradient(45deg, hsl(var(--hue) 75% 46% / .4) 0 10px, transparent 10px 20px),
+    linear-gradient(160deg, hsl(var(--hue) 88% 72%), hsl(var(--hue) 78% 44%) 58%, hsl(var(--hue) 72% 30%));
+}
+.combo-banner {
+  background: linear-gradient(180deg, #ffe6a8, #ffb347 52%, #ff7a2e);
+}
+.energy {
+  background: radial-gradient(circle at 34% 28%, #ffeec2, #ffb347 52%, #e06a1e 88%);
+}
+.hpbar i { background: linear-gradient(90deg, #ff8a5a, #ff4a4a 55%, #d92b4a); }
+
+/* ---------- v5c winner patterns: scale + pop ---------- */
+.enemy-art { width: 204px; height: 204px; }
+.hero-art { width: 188px; height: 188px; }
+.hand .card:nth-child(2) {
+  transform: translateY(-26px) rotate(-2deg) scale(1.09);
+  box-shadow: 0 0 0 3px #ffd94d, 0 22px 44px rgba(0,0,0,.6), 0 0 42px rgba(255,180,60,.75);
+  z-index: 6;
+}
+.lethal-pill {
+  position: absolute; right: 26px; top: 92px; z-index: 5;
+  background: linear-gradient(180deg, #ff6a5a, #d92b2b);
+  color: #fff; font-weight: bold; font-size: 19px; letter-spacing: .04em;
+  padding: 9px 16px; border-radius: 999px; border: 2px solid #ffd9d2;
+  box-shadow: 0 10px 26px rgba(0,0,0,.45), 0 0 30px rgba(255,70,50,.55);
+}
